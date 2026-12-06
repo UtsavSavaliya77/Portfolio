@@ -1,0 +1,28 @@
+export const siteConfig = {
+  name: "Utsav Savaliya",
+  brandMark: "utsav",
+  handle: "utsavsavaliya",
+  avatarUrl: "/images/Profile.png",
+  role: "Full Stack Developer",
+  tagline: "I build digital experiences that make an impact.",
+  intro:
+    "I'm Utsav Savaliya, a Full Stack Developer passionate about building modern, responsive and scalable web applications.",
+  availabilityText: "Available for Full Stack Opportunities",
+  email: "utsavsavaliya400@gmail.com",
+  phone: "+91 95583 59356",
+  linkedinUrl: "https://www.linkedin.com/in/utsav-savaliya-b7aa252a5",
+  githubUrl: "https://github.com/UtsavSavaliya77",
+  instagramUrl: "",
+  xUrl: "",
+  resumePath: "/CV_Utsav_Rajeshbhai_Savaliya_LJIET.pdf",
+  siteUrl: "https://utsavsavaliya.dev",
+  location: "India",
+  navLinks: [
+    { label: "Home", href: "/#home", sectionId: "home" },
+    { label: "About", href: "/#about", sectionId: "about" },
+    { label: "Experience", href: "/#experience", sectionId: "experience" },
+    { label: "Projects", href: "/#projects", sectionId: "projects" },
+    { label: "Skills", href: "/#skills", sectionId: "skills" },
+    { label: "Contact", href: "/#contact", sectionId: "contact" },
+  ],
+};

@@ -1,0 +1,81 @@
+export const workExperience = [
+  {
+    id: "digi-trend-intern",
+    role: "Software Engineer Intern",
+    company: "Digi Trend One Stop Branding Solution",
+    shortCompany: "Digi Trend",
+    logo: null,
+    employmentType: "Internship",
+    startDate: "April 2026",
+    endDate: "October 2026",
+    duration: "April 2026 – October 2026",
+    isLatest: true,
+    summary:
+      "Worked as a Software Engineer Intern contributing to real-time web development projects and software solutions alongside the development team.",
+    responsibilities: [
+      "Worked as a Software Engineer Intern, contributing to real-time web development projects and software solutions.",
+      "Collaborated with the development team to design, develop, test, and improve modern web applications.",
+      "Developed responsive UI components, implemented features, debugged issues, and optimized application performance.",
+    ],
+    technologies: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+    ],
+    highlights: [
+      {
+        title: "Multi-Category E-Commerce Website (Flovr)",
+        projectSlug: "flovr-ecommerce",
+        liveUrl: "https://flovr.in",
+        technologies: ["React.js", "Vite", "JavaScript", "Node.js", "Express.js"],
+        points: [
+          "Developed a responsive e-commerce frontend using React.js and Vite.",
+          "Implemented product listings, category navigation, and promotional sections.",
+          "Built reusable UI components with a focus on user experience and mobile responsiveness.",
+        ],
+      },
+      {
+        title: "Kitchenware & Home Essentials E-Commerce Website (Alovay)",
+        projectSlug: "alovay-ecommerce",
+        liveUrl: "https://alovay.co.in/",
+        technologies: [
+          "Next.js",
+          "Tailwind CSS",
+          "JavaScript",
+          "Node.js",
+          "Express.js",
+          "PostgreSQL",
+        ],
+        points: [
+          "Developed responsive frontend interfaces using Next.js and Tailwind CSS.",
+          "Implemented product showcases, category navigation, and interactive UI components.",
+          "Created reusable components with a focus on responsive design and user-friendly shopping experiences.",
+        ],
+      },
+      {
+        title: "3 Vision Studio – Creative Agency Website",
+        projectSlug: "3-vision-studio",
+        liveUrl: "https://3visionstudio.com/",
+        technologies: [
+          "Next.js",
+          "React.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Framer Motion",
+        ],
+        points: [
+          "Developed a responsive creative website showcasing video editing, reels, events, and branding services.",
+          "Built animated UI sections, portfolio galleries, pricing modules, contact forms, and chatbot integration.",
+          "Improved user experience through reusable components, animations, and optimized performance.",
+        ],
+      },
+    ],
+  },
+];

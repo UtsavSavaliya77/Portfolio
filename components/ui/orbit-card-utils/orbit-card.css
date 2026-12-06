@@ -1,0 +1,38 @@
+.orbit-card {
+  transition:
+    border-color 0.35s ease,
+    transform 0.25s ease;
+}
+
+.orbit-card:hover,
+.orbit-card:focus-visible {
+  border-color: rgba(233, 240, 228, 0.28);
+}
+
+.orbit-card__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  background-color: var(--orbit-color, var(--accent));
+  pointer-events: none;
+  opacity: 0;
+  offset-path: inset(0 round 12px);
+  offset-anchor: center;
+  offset-distance: 0%;
+  animation: orbit-card-travel linear infinite;
+  animation-play-state: paused;
+  transition: opacity 0.25s ease;
+}
+
+.orbit-card:hover .orbit-card__dot,
+.orbit-card:focus-visible .orbit-card__dot {
+  opacity: 0.92;
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-card__dot {
+    display: none;
+  }
+}
