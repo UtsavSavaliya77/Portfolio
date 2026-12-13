@@ -27,8 +27,8 @@ export default function IntroPortal({
   const shouldReduceMotion = useReducedMotion();
   const uid = useId().replace(/:/g, "");
 
-  const ringStroke = "#C6F36B";
-  const ringSecondary = "#A9D94F";
+  const ringStroke = "#c6f36b";
+  const ringSecondary = "#a9d94f";
   const glowColor = "rgba(198, 243, 107, 0.26)";
   const smokeColor = "rgba(169, 217, 79, 0.18)";
 

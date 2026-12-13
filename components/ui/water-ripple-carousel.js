@@ -301,7 +301,9 @@ function Layer({ from, to, x, y, w, h, duration, strength, fit, backdrop, onDone
   React.useEffect(() => {
     if (reduce) return;
     const cv = ref.current;
-    const gl = cv ? cv.getContext("webgl", { premultipliedAlpha: false }) : null;
+    const gl = cv
+      ? cv.getContext("webgl", { premultipliedAlpha: false, preserveDrawingBuffer: true })
+      : null;
     if (!cv || !gl) {
       done.current();
       return;
@@ -403,6 +405,8 @@ function Layer({ from, to, x, y, w, h, duration, strength, fit, backdrop, onDone
       textures.forEach((t) => gl.deleteTexture(t));
       if (buf) gl.deleteBuffer(buf);
       gl.deleteProgram(prog);
+      // Free the context right away; many carousels would otherwise exhaust the browser's limit.
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -502,9 +506,19 @@ export default function WaterRippleCarousel({
     [incoming, index, n]
   );
 
-  const commit = React.useCallback((to) => {
+  const commit = React.useCallback((to, src) => {
     setIndex(to);
-    setIncoming(null);
+    // Keep the canvas on screen (it shows the final frame) until the new base image is
+    // decoded and painted, so there is no flash of the old image or an empty frame.
+    const release = () =>
+      requestAnimationFrame(() => requestAnimationFrame(() => setIncoming(null)));
+    if (!src) {
+      release();
+      return;
+    }
+    const im = new Image();
+    im.src = src;
+    (im.decode ? im.decode() : Promise.resolve()).catch(() => undefined).then(release);
   }, []);
 
   React.useEffect(() => {
@@ -618,7 +632,7 @@ export default function WaterRippleCarousel({
           strength={strength}
           fit={fit}
           backdrop={backdrop}
-          onDone={() => commit(incoming.to)}
+          onDone={() => commit(incoming.to, srcs[incoming.to])}
         />
       ) : null}
 

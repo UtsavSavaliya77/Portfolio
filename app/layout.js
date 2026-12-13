@@ -1,17 +1,18 @@
-import { Geist_Mono, Manrope } from "next/font/google";
+import { Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
 import Preloader from "@/components/Preloader";
 import CustomCursor from "@/components/CustomCursor";
-import Navbar from "@/components/Navbar";
+import DockNav from "@/components/DockNav";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import PortfolioIntro from "@/components/intro/PortfolioIntro";
+import Background3D from "@/components/three/Background3D";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import { siteConfig } from "@/data/site";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-sans-main",
   subsets: ["latin"],
   display: "swap",
 });
@@ -80,7 +81,7 @@ export default function RootLayout({ children }) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${manrope.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
@@ -101,17 +102,19 @@ export default function RootLayout({ children }) {
               aria-hidden="true"
               className="bg-noise-overlay pointer-events-none fixed inset-0 z-[75]"
             />
+            <Background3D />
             <PortfolioIntro />
             <Preloader />
             <ScrollToTop />
             <CustomCursor />
-            <div id="site-shell" className="flex min-h-full w-full max-w-full flex-col overflow-x-clip">
-              <Navbar />
+            <div id="site-shell" className="flex min-h-full w-full max-w-full flex-col overflow-x-clip pb-28">
               <main id="main-content" className="flex-1">
                 {children}
               </main>
               <Footer />
             </div>
+            {/* Dock lives outside #site-shell so it is never covered by page content (e.g. 3D labels) */}
+            <DockNav />
           </ClickSpark>
         </MotionProvider>
       </body>

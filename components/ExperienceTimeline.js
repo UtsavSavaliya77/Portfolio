@@ -1,24 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Briefcase,
   Buildings,
   CalendarBlank,
   CheckCircle,
-  Code,
-  Globe,
 } from "@phosphor-icons/react";
-import Reveal, { StaggerGroup, StaggerItem } from "@/components/Reveal";
+import Reveal from "@/components/Reveal";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import { workExperience } from "@/data/experience";
 
 export default function ExperienceTimeline() {
   return (
-    <div className="relative ml-2 border-l border-border-subtle pl-6 sm:ml-4 sm:pl-10">
+    <div className="relative ml-2 pl-6 sm:ml-4 sm:pl-10">
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-accent via-accent/40 to-transparent shadow-[0_0_14px_var(--accent)]"
+      />
       {workExperience.map((item, idx) => (
         <Reveal
           key={item.id}
@@ -36,14 +35,18 @@ export default function ExperienceTimeline() {
                 : "border-border-subtle bg-bg"
             }`}
           >
+            {item.isLatest && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/50" />
+            )}
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
+              className={`relative h-1.5 w-1.5 rounded-full ${
                 item.isLatest ? "bg-accent" : "bg-muted"
               }`}
             />
           </span>
 
           {/* Experience Card */}
+          <div className="relative">
           <SpotlightCard
             className={`p-6 sm:p-8 hover:border-text/25 ${
               item.isLatest ? "border-accent/45" : ""
@@ -133,84 +136,8 @@ export default function ExperienceTimeline() {
                 ))}
               </div>
             </div>
-
-            {/* Projects Associated with Company */}
-            {item.highlights && item.highlights.length > 0 && (
-              <div className="mt-8 border-t border-border-subtle pt-6">
-                <div className="flex items-center gap-2">
-                  <Code size={16} weight="duotone" className="text-accent-text" />
-                  <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">
-                    Projects Associated with {item.shortCompany}
-                  </h3>
-                </div>
-
-                <StaggerGroup className="mt-4 grid gap-4 lg:grid-cols-3">
-                  {item.highlights.map((proj) => (
-                    <StaggerItem
-                      key={proj.title}
-                      className="flex min-w-0 flex-col justify-between rounded-xl border border-border-subtle bg-bg-secondary p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-text/25"
-                    >
-                      <div>
-                        <h4 className="text-sm font-bold leading-snug text-text">
-                          {proj.title}
-                        </h4>
-                        <ul className="mt-3 space-y-2">
-                          {proj.points.map((pt) => (
-                            <li
-                              key={pt}
-                              className="flex items-start gap-2 text-xs leading-relaxed text-muted"
-                            >
-                              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="mt-4 space-y-3 border-t border-border-subtle pt-3.5">
-                        <div className="flex flex-wrap gap-1.5">
-                          {proj.technologies.map((t) => (
-                            <span
-                              key={t}
-                              className="rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[10px] text-text/80"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-
-                        {(proj.projectSlug || proj.liveUrl) && (
-                          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
-                            {proj.projectSlug && (
-                              <Link
-                                href={`/projects/${proj.projectSlug}`}
-                                className="inline-flex items-center gap-1 font-semibold text-accent-text hover:underline"
-                              >
-                                <span>Case Study</span>
-                                <ArrowRight size={12} weight="bold" />
-                              </Link>
-                            )}
-                            {proj.liveUrl && (
-                              <a
-                                href={proj.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-text/80 hover:text-accent-text"
-                              >
-                                <Globe size={12} weight="duotone" />
-                                <span>Live</span>
-                                <ArrowUpRight size={11} weight="bold" />
-                              </a>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </StaggerItem>
-                  ))}
-                </StaggerGroup>
-              </div>
-            )}
           </SpotlightCard>
+          </div>
           </article>
         </Reveal>
       ))}

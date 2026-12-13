@@ -6,16 +6,16 @@ import ProjectPreviewCarousel from "@/components/ProjectPreviewCarousel";
 import Reveal from "@/components/Reveal";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
-export default function ProjectCard({ project, index = 0 }) {
+export default function ProjectCard({ project, index = 0, featured = false }) {
   return (
-    <Reveal y={26} delay={(index % 2) * 0.08} className="h-full">
-      <SpotlightCard className="group flex h-full flex-col transition-transform duration-300 hover:-translate-y-1 hover:border-text/25">
-        <article className="flex h-full flex-col">
+    <Reveal y={26} delay={(index % 2) * 0.08} className={`h-full ${featured ? "md:col-span-2" : ""}`}>
+      <SpotlightCard className="group flex h-full flex-col hover:border-text/25">
+        <article className={`flex h-full flex-col ${featured ? "lg:flex-row" : ""}`}>
           {/* Visual Auto-Scroll Preview Carousel */}
           <Link
             href={`/projects/${project.slug}`}
             data-cursor="VIEW"
-            className="relative block aspect-[2/1] w-full overflow-hidden border-b border-border-subtle bg-bg-secondary"
+            className={`relative block aspect-[1900/970] w-full overflow-hidden border-b border-border-subtle bg-bg-secondary ${featured ? "lg:aspect-auto lg:w-[62%] lg:shrink-0 lg:border-b-0 lg:border-r" : ""}`}
           >
             <ProjectPreviewCarousel project={project} staggerIndex={index} />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
@@ -30,6 +30,12 @@ export default function ProjectCard({ project, index = 0 }) {
 
           {/* Card Body */}
           <div className="flex flex-1 flex-col p-6 sm:p-7">
+            {featured && (
+              <span className="mb-3 inline-flex w-fit items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-accent-text">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Featured Project
+              </span>
+            )}
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-xl font-bold tracking-tight text-text sm:text-2xl">
@@ -51,7 +57,7 @@ export default function ProjectCard({ project, index = 0 }) {
               </span>
             </div>
 
-            <p className="mt-3.5 text-sm leading-relaxed text-muted">
+            <p className={`mt-3.5 text-sm leading-relaxed text-muted`}>
               {project.shortDescription}
             </p>
 

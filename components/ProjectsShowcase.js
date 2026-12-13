@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Briefcase, FolderOpen, GraduationCap } from "@phosphor-icons/react";
+import { Briefcase, FolderOpen, GraduationCap, RocketLaunch } from "@phosphor-icons/react";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import StarBorder from "@/components/reactbits/StarBorder";
@@ -20,6 +20,12 @@ const SECTION_META = {
     subtitle:
       "Full-stack applications developed as part of my Computer Science Engineering coursework.",
     icon: GraduationCap,
+  },
+  personal: {
+    title: "Personal Projects",
+    subtitle:
+      "AI-powered products: an agriculture monitoring platform and an AI document summarizer.",
+    icon: RocketLaunch,
   },
 };
 
@@ -76,14 +82,6 @@ export default function ProjectsShowcase({ projects }) {
           (project) => project.categoryType === selectedCategory
         );
 
-  const groupedSections = ["professional", "academic"]
-    .map((key) => ({
-      key,
-      ...SECTION_META[key],
-      items: projects.filter((project) => project.categoryType === key),
-    }))
-    .filter((section) => section.items.length > 0);
-
   return (
     <div>
       {/* Interactive Category Filter */}
@@ -134,112 +132,39 @@ export default function ProjectsShowcase({ projects }) {
         </div>
       </Reveal>
 
-      {/* Category Views */}
+      {/* All projects in one grid (filtered by the pills above) */}
       <AnimatePresence initial={false} mode="wait">
-        {selectedCategory === "all" ? (
-          <motion.div
-            key="all-sections"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-16"
-          >
-            {groupedSections.map((section) => {
-              const Icon = section.icon;
-              return (
-                <section key={section.key} aria-labelledby={`heading-${section.key}`}>
-                  <Reveal y={20}>
-                    <div className="mb-7 flex flex-col justify-between gap-3 border-b border-border-subtle pb-5 sm:flex-row sm:items-end">
-                      <div>
-                        <div className="flex items-center gap-2.5 text-accent-text">
-                          <Icon size={18} weight="duotone" />
-                          <h2
-                            id={`heading-${section.key}`}
-                            className="text-2xl font-bold tracking-tight text-text sm:text-3xl"
-                          >
-                            {section.title}
-                          </h2>
-                        </div>
-                        <p className="mt-2 max-w-2xl text-sm text-muted">
-                          {section.subtitle}
-                        </p>
-                      </div>
-                      <span className="self-start rounded-full border border-border-subtle bg-surface px-3 py-1 font-mono text-xs text-accent-text sm:self-auto">
-                        {section.items.length}{" "}
-                        {section.items.length === 1 ? "Project" : "Projects"}
-                      </span>
-                    </div>
-                  </Reveal>
+        <motion.div
+          key={selectedCategory}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {selectedCategory !== "all" && SECTION_META[selectedCategory] && (
+            <p className="mb-7 max-w-2xl border-b border-border-subtle pb-5 text-sm text-muted">
+              {SECTION_META[selectedCategory].subtitle}
+            </p>
+          )}
 
-                  {section.items.length > 0 ? (
-                    <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-                      {section.items.map((project, index) => (
-                        <ProjectCard
-                          key={project.slug}
-                          project={project}
-                          index={index}
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <EmptyCategoryState categoryLabel="Personal" />
-                  )}
-                </section>
-              );
-            })}
-          </motion.div>
-        ) : (
-          <motion.div
-            key={selectedCategory}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {(() => {
-              const meta = SECTION_META[selectedCategory];
-              const Icon = meta.icon;
-              return (
-                <>
-                  <div className="mb-7 flex flex-col justify-between gap-3 border-b border-border-subtle pb-5 sm:flex-row sm:items-end">
-                    <div>
-                      <div className="flex items-center gap-2.5 text-accent-text">
-                        <Icon size={18} weight="duotone" />
-                        <h2 className="text-2xl font-bold tracking-tight text-text sm:text-3xl">
-                          {meta.title}
-                        </h2>
-                      </div>
-                      <p className="mt-2 max-w-2xl text-sm text-muted">
-                        {meta.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  {filteredProjects.length > 0 ? (
-                    <motion.div
-                      layout
-                      className="grid grid-cols-1 gap-7 md:grid-cols-2"
-                    >
-                      {filteredProjects.map((project, index) => (
-                        <ProjectCard
-                          key={project.slug}
-                          project={project}
-                          index={index}
-                        />
-                      ))}
-                    </motion.div>
-                  ) : (
-                    <EmptyCategoryState
-                      categoryLabel={meta.title.replace(" Projects", "")}
-                      onReset={() => setSelectedCategory("all")}
-                    />
-                  )}
-                </>
-              );
-            })()}
-          </motion.div>
-        )}
+          {filteredProjects.length > 0 ? (
+            <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
+              {filteredProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  index={index}
+                  featured={selectedCategory === "all" && index === 0}
+                />
+              ))}
+            </div>
+          ) : (
+            <EmptyCategoryState
+              categoryLabel={SECTION_META[selectedCategory]?.title.replace(" Projects", "") ?? ""}
+              onReset={() => setSelectedCategory("all")}
+            />
+          )}
+        </motion.div>
       </AnimatePresence>
     </div>
   );

@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Image from "next/image";
+import ProjectVisual from "@/components/ProjectVisual";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -43,17 +45,40 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: `${project.name} — ${project.subtitle}`,
       description: project.shortDescription,
-      images: [
-        {
-          url: project.image,
-          alt: project.imageAlt,
-        },
-      ],
+      ...(project.image
+        ? { images: [{ url: project.image, alt: project.imageAlt }] }
+        : {}),
     },
   };
 }
 
-export default async function ProjectDetailPage({ params }) {
+function ProjectSkeleton() {
+  return (
+    <article className="pb-20 sm:pb-24" aria-busy="true" aria-label="Loading project">
+      <section className="border-b border-border-subtle py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl animate-pulse px-5 sm:px-8">
+          <div className="h-3 w-32 rounded-full bg-surface" />
+          <div className="mt-8 h-12 w-2/3 rounded-xl bg-surface" />
+          <div className="mt-4 h-5 w-1/3 rounded-full bg-surface" />
+          <div className="mt-8 h-24 rounded-2xl bg-surface" />
+        </div>
+      </section>
+      <div className="mx-auto mt-12 max-w-6xl px-5 sm:px-8">
+        <div className="aspect-[1900/970] w-full animate-pulse rounded-2xl bg-surface" />
+      </div>
+    </article>
+  );
+}
+
+export default function ProjectDetailPage({ params }) {
+  return (
+    <Suspense fallback={<ProjectSkeleton />}>
+      <ProjectDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectDetail({ params }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -179,17 +204,21 @@ export default async function ProjectDetailPage({ params }) {
             <SpotlightCard className="overflow-hidden border-border-subtle">
               <div
                 className={`relative w-full bg-bg-secondary ${
-                  project.gallery?.length > 0 ? "aspect-[2/1]" : "aspect-[16/10]"
+                  "aspect-[1900/970]"
                 }`}
               >
+                {!project.image ? (
+                  <ProjectVisual visual={project.visual} name={project.name} />
+                ) : (
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 1200px) 100vw, 1152px"
-                  className={project.gallery?.length > 0 ? "object-contain" : "object-cover"}
+                  className="object-contain"
                 />
+                )}
               </div>
             </SpotlightCard>
           </Reveal>
@@ -333,6 +362,7 @@ export default async function ProjectDetailPage({ params }) {
       </section>
 
       {/* Screenshots & Visual Showcase */}
+      {project.image && (
       <section className="pt-12 sm:pt-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
@@ -344,7 +374,7 @@ export default async function ProjectDetailPage({ params }) {
               {project.gallery?.length > 0 ? (
                 project.gallery.map((item) => (
                   <SpotlightCard key={item.src} className="overflow-hidden">
-                    <div className="relative aspect-[2/1] w-full bg-bg-secondary">
+                    <div className="relative aspect-[1900/970] w-full bg-bg-secondary">
                       <Image
                         src={item.src}
                         alt={item.alt || project.imageAlt}
@@ -361,13 +391,13 @@ export default async function ProjectDetailPage({ params }) {
               ) : (
                 <>
                   <SpotlightCard className="overflow-hidden">
-                    <div className="relative aspect-[16/10] w-full bg-bg-secondary">
+                    <div className="relative aspect-[1900/970] w-full bg-bg-secondary">
                       <Image
                         src={project.image}
                         alt={project.imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     </div>
                     <p className="border-t border-border-subtle px-4 py-3 font-mono text-xs text-muted">
@@ -376,13 +406,13 @@ export default async function ProjectDetailPage({ params }) {
                   </SpotlightCard>
 
                   <SpotlightCard className="overflow-hidden">
-                    <div className="relative aspect-[16/10] w-full bg-bg-secondary">
+                    <div className="relative aspect-[1900/970] w-full bg-bg-secondary">
                       <Image
                         src={project.secondaryImage}
                         alt={project.secondaryImageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     </div>
                     <p className="border-t border-border-subtle px-4 py-3 font-mono text-xs text-muted">
@@ -395,6 +425,7 @@ export default async function ProjectDetailPage({ params }) {
           </Reveal>
         </div>
       </section>
+      )}
     </article>
   );
 }

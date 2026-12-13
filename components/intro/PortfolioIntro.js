@@ -60,6 +60,12 @@ export default function PortfolioIntro() {
   const isHomeRoute = pathname === "/";
   const active = isHomeRoute && shouldShow;
 
+  // Someone who lands directly on another page (e.g. a project) skips the welcome intro,
+  // so it must not pop up later when they navigate back to the home page.
+  useEffect(() => {
+    if (!isHomeRoute) markIntroSeen();
+  }, [isHomeRoute]);
+
   // Clear initial CSS anti-flash guard once client mounts
   useEffect(() => {
     document.documentElement.removeAttribute("data-intro-active");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import ProjectVisual from "@/components/ProjectVisual";
 import WaterRippleCarousel from "@/components/ui/water-ripple-carousel";
 
 /**
@@ -19,6 +20,8 @@ export default function ProjectPreviewCarousel({
         alt: item.alt || project.imageAlt,
       }));
     }
+
+    if (!project.image) return [];
 
     const list = [
       {
@@ -42,6 +45,10 @@ export default function ProjectPreviewCarousel({
     project.secondaryImage,
     project.secondaryImageAlt,
   ]);
+
+  if (slides.length === 0) {
+    return <ProjectVisual visual={project.visual} name={project.name} />;
+  }
 
   const autoplayMs = intervalMs + (staggerIndex % 3) * 750;
 

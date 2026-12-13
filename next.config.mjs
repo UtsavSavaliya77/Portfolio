@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // React Three Fiber unmounts its root during StrictMode double-invocation, logging dev-only errors.
+  reactStrictMode: false,
   cacheComponents: true,
   partialPrefetching: true,
   images: {

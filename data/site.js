@@ -14,8 +14,7 @@ export const siteConfig = {
   githubUrl: "https://github.com/UtsavSavaliya77",
   instagramUrl: "",
   xUrl: "",
-  resumePath: "/CV_Utsav_Rajeshbhai_Savaliya_LJIET.pdf",
-  siteUrl: "https://utsavsavaliya.dev",
+  siteUrl: "https://utsav-savaliya.vercel.app",
   location: "India",
   navLinks: [
     { label: "Home", href: "/#home", sectionId: "home" },

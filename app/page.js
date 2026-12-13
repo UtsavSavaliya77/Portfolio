@@ -3,7 +3,6 @@ import {
   CodeBlock,
   Compass,
   Cpu,
-  FileText,
   GitBranch,
   GraduationCap,
   Layout,
@@ -11,6 +10,7 @@ import {
 import ContactDirectLinks from "@/components/ContactDirectLinks";
 import ContactForm from "@/components/ContactForm";
 import DeveloperProfileCard from "@/components/DeveloperProfileCard";
+import FlipTile from "@/components/FlipTile";
 import EducationCards from "@/components/EducationCards";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import Hero from "@/components/Hero";
@@ -18,6 +18,7 @@ import ProjectsShowcase from "@/components/ProjectsShowcase";
 import Reveal, { StaggerGroup, StaggerItem } from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import Skills from "@/components/Skills";
+import SkillsGlobeSection from "@/components/three/SkillsGlobeSection";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import AnimatedButton from "@/components/ui/AnimatedButton";
 import { BentoCard } from "@/components/ui/BentoGrid";
@@ -34,9 +35,18 @@ export const metadata = {
 };
 
 const techInterests = [
-  "Interactive Frontend Craft",
-  "Full-Stack Web Systems",
-  "Scalable Problem Solving",
+  {
+    title: "Interactive Frontend Craft",
+    text: "Fluid, accessible interfaces built with React, Next.js and Tailwind CSS.",
+  },
+  {
+    title: "Full-Stack Web Systems",
+    text: "Django, Node.js and Express.js APIs backed by PostgreSQL or MongoDB.",
+  },
+  {
+    title: "Scalable Problem Solving",
+    text: "Clean, maintainable architecture that keeps growing with the product.",
+  },
 ];
 
 const approachPillars = [
@@ -81,11 +91,13 @@ export default function HomePage() {
       {/* 02. About & Education Section */}
       <section
         id="about"
-        className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24"
+        className="border-b border-border-subtle py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <SectionHeader
+              index="01"
+              eyebrow="About"
               title="About Me & Academic Background"
               description="Computer Science Engineering foundation paired with hands-on software engineering internship experience."
               actionHref="#experience"
@@ -99,86 +111,71 @@ export default function HomePage() {
               <DeveloperProfileCard />
             </Reveal>
 
-            <div className="grid min-w-0 gap-5 lg:col-span-8">
-              {/* Development Journey */}
-              <BentoCard>
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-secondary px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent-text">
-                    <GraduationCap size={14} weight="duotone" />
-                    <span>Development Journey</span>
-                  </div>
-
-                  <h3 className="mt-5 text-2xl font-bold tracking-tight text-text">
-                    From Coursework to Real-World Teams
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                    I&apos;m <strong className="text-text">Utsav Savaliya</strong>,
-                    pursuing{" "}
-                    <span className="text-text">{currentEducation.degree}</span>{" "}
-                    at{" "}
-                    <span className="text-text">
-                      {currentEducation.institution}
-                    </span>{" "}
-                    ({currentEducation.duration}). During my studies, I built
-                    full-stack academic systems with React.js, Python, and
-                    Django—tackling registration, attendance, timetables, and
-                    alert monitoring.
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                    Joining Digi Trend One Stop Branding Solution as a Software
-                    Engineer Intern gave me hands-on experience shipping
-                    responsive e-commerce storefronts and agency websites with
-                    React.js, Next.js, Tailwind CSS, TypeScript, and Framer
-                    Motion alongside an engineering team.
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-5">
-                  <AnimatedButton href="#projects" variant="ghost" className="px-5 py-2.5 text-xs">
-                    <span>Explore My Projects</span>
-                    <ArrowRight size={14} weight="bold" />
-                  </AnimatedButton>
-                  <AnimatedButton
-                    href={siteConfig.resumePath}
-                    external
-                    variant="secondary"
-                    className="px-5 py-2.5 text-xs"
-                  >
-                    <FileText size={14} weight="duotone" className="text-accent-text" />
-                    <span>View Resume</span>
-                  </AnimatedButton>
-                </div>
-              </BentoCard>
-
-              {/* Engineering Interests */}
-              <BentoCard delay={0.08}>
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div>
-                    <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent-text">
-                      <Cpu size={15} weight="duotone" />
-                      <span>Engineering Interests</span>
+            <div className="grid min-w-0 gap-6 lg:col-span-8">
+              <Reveal>
+                <div className="relative overflow-hidden rounded-3xl border border-border-subtle bg-surface/70 p-7 sm:p-10">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/10 blur-3xl"
+                  />
+                  <div className="relative">
+                    <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-accent-text">
+                      <GraduationCap size={15} weight="duotone" />
+                      <span>Development Journey</span>
                     </div>
-                    <h3 className="mt-2 text-lg font-bold text-text">
-                      What Excites Me in Software Development
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                      Building scalable web apps and fluid interfaces with
-                      clean, maintainable architecture.
-                    </p>
-                  </div>
 
-                  <div className="flex flex-wrap gap-2 sm:max-w-xs sm:justify-end">
-                    {techInterests.map((interest) => (
-                      <span
-                        key={interest}
-                        className="rounded-full border border-accent/35 bg-bg-secondary px-3 py-1 font-mono text-[11px] text-text/90"
-                      >
-                        {interest}
-                      </span>
-                    ))}
+                    <h3 className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-text sm:text-4xl">
+                      From <span className="text-gradient">coursework</span> to
+                      real-world teams
+                    </h3>
+                    <p className="mt-5 text-base leading-relaxed text-muted">
+                      I&apos;m <strong className="text-text">Utsav Savaliya</strong>,
+                      pursuing{" "}
+                      <span className="text-text">{currentEducation.degree}</span>{" "}
+                      at{" "}
+                      <span className="text-text">
+                        {currentEducation.institution}
+                      </span>{" "}
+                      ({currentEducation.duration}). During my studies, I built
+                      full-stack academic systems with React.js, Python, and
+                      Django—tackling registration, attendance, timetables, and
+                      alert monitoring.
+                    </p>
+                    <p className="mt-3 text-base leading-relaxed text-muted">
+                      Joining Digi Trend One Stop Branding Solution as a Software
+                      Engineer Intern gave me hands-on experience shipping
+                      responsive e-commerce storefronts and agency websites with
+                      React.js, Next.js, Tailwind CSS, TypeScript, and Framer
+                      Motion alongside an engineering team.
+                    </p>
+
+                    <div className="mt-7 flex flex-wrap items-center gap-4">
+                      <AnimatedButton href="#projects" variant="primary" className="px-5 py-2.5 text-xs">
+                        <span>Explore My Projects</span>
+                        <ArrowRight size={14} weight="bold" />
+                      </AnimatedButton>
+                    </div>
                   </div>
                 </div>
-              </BentoCard>
+              </Reveal>
+
+              <div>
+                <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-accent-text">
+                  <Cpu size={15} weight="duotone" />
+                  Engineering Interests · hover to flip
+                </p>
+                <StaggerGroup className="grid gap-4 sm:grid-cols-3">
+                  {techInterests.map((interest, i) => (
+                    <StaggerItem key={interest.title}>
+                      <FlipTile
+                        number={`0${i + 1}`}
+                        title={interest.title}
+                        text={interest.text}
+                      />
+                    </StaggerItem>
+                  ))}
+                </StaggerGroup>
+              </div>
             </div>
           </div>
 
@@ -203,11 +200,13 @@ export default function HomePage() {
       {/* 03. Work Experience Section */}
       <section
         id="experience"
-        className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24"
+        className="border-b border-border-subtle py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <SectionHeader
+              index="02"
+              eyebrow="Experience"
               title="Real-World Company Experience"
               description="My software engineering internship, daily engineering responsibilities, technologies used, and client deliveries."
               actionHref="#projects"
@@ -222,13 +221,15 @@ export default function HomePage() {
       {/* 04. Categorized Projects Section */}
       <section
         id="projects"
-        className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24"
+        className="border-b border-border-subtle py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <SectionHeader
-              title="Professional & Academic Work"
-              description="Filter projects by category to distinguish real-world company deliverables from Computer Science academic systems."
+              index="03"
+              eyebrow="Work"
+              title="Professional, Academic & Personal Work"
+              description="Filter projects by category to separate real-world company deliverables, academic systems, and personal builds."
             />
           </Reveal>
 
@@ -239,15 +240,19 @@ export default function HomePage() {
       {/* 05. Technical Skills & Development Approach Section */}
       <section
         id="skills"
-        className="scroll-mt-20 border-b border-border-subtle py-20 sm:py-24"
+        className="border-b border-border-subtle py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <SectionHeader
+              index="04"
+              eyebrow="Toolbox"
               title="Skills, Tooling & Engineering Mindset"
               description="Technologies I use across frontend interfaces, backend APIs, relational/NoSQL databases, and collaborative Git workflows."
             />
           </Reveal>
+
+          <SkillsGlobeSection />
 
           <Skills />
 
@@ -274,7 +279,13 @@ export default function HomePage() {
                           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/35 bg-accent/12 text-accent-text">
                             <Icon size={20} weight="duotone" />
                           </span>
-                          <span className="font-mono text-xs text-muted">
+                          <span
+                            className="text-4xl font-bold leading-none"
+                            style={{
+                              color: "transparent",
+                              WebkitTextStroke: "1px color-mix(in srgb, var(--accent) 55%, transparent)",
+                            }}
+                          >
                             {pillar.number}
                           </span>
                         </div>
@@ -295,10 +306,12 @@ export default function HomePage() {
       </section>
 
       {/* 06. Contact Section */}
-      <section id="contact" className="scroll-mt-20 py-20 sm:py-24">
+      <section id="contact" className="py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <SectionHeader
+              index="05"
+              eyebrow="Contact"
               title="Let's Build Something Meaningful"
               description="Looking for a dedicated Full Stack Developer? Send a message below or connect directly through email, LinkedIn, or GitHub."
             />

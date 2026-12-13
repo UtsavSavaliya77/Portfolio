@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -51,6 +51,13 @@ export function useSectionReveal({
   const [revealed, setRevealed] = useState(false);
 
   const canObserve = pathname !== "/" || introSeen;
+
+  // Next.js (Cache Components) keeps a page mounted-but-hidden when you navigate away and
+  // restores it on Back. Its DOM styles are reset but React state is kept, which left the
+  // sections stuck invisible. Resetting here lets the reveal run again when the page returns.
+  useLayoutEffect(() => {
+    return () => setRevealed(false);
+  }, []);
 
   useEffect(() => {
     if (!canObserve || shouldReduceMotion || revealed) return;
@@ -107,12 +114,13 @@ export function Reveal({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y, scale: 0.985 }}
+      initial={{ opacity: 0, y, rotateX: 16, z: -90, scale: 0.97 }}
       animate={
         isVisible
-          ? { opacity: 1, y: 0, scale: 1 }
-          : { opacity: 0, y, scale: 0.985 }
+          ? { opacity: 1, y: 0, rotateX: 0, z: 0, scale: 1 }
+          : { opacity: 0, y, rotateX: 16, z: -90, scale: 0.97 }
       }
+      style={{ transformPerspective: 1100, transformOrigin: "50% 100%" }}
       transition={{ duration, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
@@ -163,14 +171,17 @@ export function StaggerItem({ children, className = "", y = 22 }) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y, scale: 0.985 },
+        hidden: { opacity: 0, y, rotateX: 14, z: -70, scale: 0.97 },
         visible: {
           opacity: 1,
           y: 0,
+          rotateX: 0,
+          z: 0,
           scale: 1,
           transition: { duration: 0.55, ease: EASE_OUT_EXPO },
         },
       }}
+      style={{ transformPerspective: 1100, transformOrigin: "50% 100%" }}
       className={className}
     >
       {children}
