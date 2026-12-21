@@ -14,7 +14,7 @@ export default function TiltCard({ children, className = "", max = 7 }) {
   const glare = useTransform(
     [sx, sy],
     ([x, y]) =>
-      `radial-gradient(380px circle at ${x * 100}% ${y * 100}%, rgba(198, 243, 107,.10), transparent 60%)`
+      `radial-gradient(380px circle at ${x * 100}% ${y * 100}%, rgba(255, 180, 84,.10), transparent 60%)`
   );
 
   if (reduce) return <div className={className}>{children}</div>;

@@ -13,10 +13,10 @@ const LIGHT =
 const THEMES = {
   dark: {
     surface: "#191c19",
-    text: "#e9f0e4",
-    track: "rgba(198, 243, 107, 0.24)",
-    light: "#c6f36b",
-    trail: "#a9d94f",
+    text: "#f4efe6",
+    track: "rgba(255, 180, 84, 0.24)",
+    light: "#ffb454",
+    trail: "#f59e0b",
   },
   light: {
     surface: "#ffffff",

@@ -27,19 +27,19 @@ const ICONS = {
 // Charcoal + neon theme for the dock (overrides the default tokens).
 const THEME = {
   "--dock-panel": "rgba(21, 24, 21, 0.74)",
-  "--dock-panel-edge": "rgba(198, 243, 107, 0.2)",
+  "--dock-panel-edge": "rgba(255, 180, 84, 0.2)",
   "--dock-panel-highlight": "rgba(233, 240, 228, 0.06)",
   "--dock-panel-shadow":
-    "0 22px 44px -20px rgba(0, 0, 0, 0.85), 0 0 44px -14px rgba(198, 243, 107, 0.28)",
+    "0 22px 44px -20px rgba(0, 0, 0, 0.85), 0 0 44px -14px rgba(255, 180, 84, 0.28)",
   "--dock-tile": "linear-gradient(180deg, #252a25 0%, #171a17 100%)",
-  "--dock-tile-edge": "rgba(198, 243, 107, 0.16)",
+  "--dock-tile-edge": "rgba(255, 180, 84, 0.16)",
   "--dock-tile-highlight": "rgba(233, 240, 228, 0.1)",
   "--dock-tile-shadow": "0 4px 10px -4px rgba(0, 0, 0, 0.7)",
-  "--dock-ink": "#c6f36b",
+  "--dock-ink": "#ffb454",
   "--dock-label": "#191c19",
-  "--dock-label-ink": "#e9f0e4",
-  "--dock-dot": "#c6f36b",
-  "--dock-separator": "rgba(198, 243, 107, 0.22)",
+  "--dock-label-ink": "#f4efe6",
+  "--dock-dot": "#ffb454",
+  "--dock-separator": "rgba(255, 180, 84, 0.22)",
 };
 
 const glyph = (Icon) => <Icon size="1em" weight="duotone" />;
@@ -113,8 +113,8 @@ export default function DockNav() {
         magnification={72}
         panelHeight={64}
         distance={180}
-        accentColor="#c6f36b"
-        badgeColor="#c6f36b"
+        accentColor="#ffb454"
+        badgeColor="#ffb454"
         className="pointer-events-auto"
         style={THEME}
       />

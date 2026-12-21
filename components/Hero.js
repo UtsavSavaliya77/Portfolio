@@ -39,14 +39,14 @@ const tickerItems = [
     id: "nextjs",
     name: "Next.js",
     role: "Full-Stack Framework · App Router & SSR",
-    color: "#C6F36B",
+    color: "#ffb454",
     image: "/images/tech/nextjs.svg",
   },
   {
     id: "tailwind",
     name: "Tailwind CSS",
     role: "Design System · Responsive utility styling",
-    color: "#a3e635",
+    color: "#fbbf24",
     image: "/images/tech/tailwind.svg",
   },
   {
@@ -116,14 +116,14 @@ const tickerItems = [
     id: "cursor",
     name: "Cursor",
     role: "Code Editor · Fast refactoring & navigation",
-    color: "#a3e635",
+    color: "#fbbf24",
     image: "/images/tech/cursor.svg",
   },
   {
     id: "antigravity",
     name: "Antigravity",
     role: "Agentic IDE · Workflow & code automation",
-    color: "#C6F36B",
+    color: "#ffb454",
     image: "/images/tech/antigravity.svg",
   },
   {
@@ -168,32 +168,6 @@ export default function Hero() {
           className="relative z-20 min-w-0 lg:col-span-6"
           style={reduce ? undefined : { rotateX, rotateY, transformPerspective: 1200 }}
         >
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-            className="mb-7"
-          >
-            <StarBorder
-              as="div"
-              radius={999}
-              duration={5.5}
-              stars={1}
-              glow={0.55}
-              hover="brighten"
-              clickPulse={false}
-              className="px-3.5 py-1.5 text-xs font-medium"
-            >
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-accent-text">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                {siteConfig.availabilityText}
-              </span>
-            </StarBorder>
-          </motion.div>
-
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

@@ -122,7 +122,7 @@ const KINDS = { kanban: Kanban, dashboard: Dashboard, chat: Chat, configurator: 
 export default function ProjectVisual({ visual, name, className = "" }) {
   const reduce = useReducedMotion();
   const Kind = KINDS[visual?.kind] || Kanban;
-  const hue = visual?.hue || "#c6f36b";
+  const hue = visual?.hue || "#ffb454";
 
   return (
     <div
@@ -130,7 +130,7 @@ export default function ProjectVisual({ visual, name, className = "" }) {
       aria-label={`${name} animated interface concept`}
       className={`relative flex h-full w-full items-center justify-center overflow-hidden ${className}`}
       style={{
-        background: `radial-gradient(circle at 30% 20%, color-mix(in srgb, ${hue} 28%, #101110), #101110 70%)`,
+        background: `radial-gradient(circle at 30% 20%, color-mix(in srgb, ${hue} 28%, #0f0e0c), #0f0e0c 70%)`,
         perspective: 900,
       }}
     >

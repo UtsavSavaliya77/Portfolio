@@ -31,40 +31,40 @@ function buildHtmlEmail({ referenceId, name, email, subject, message, receivedAt
   const safeTime = escapeHtml(receivedAt);
 
   return `
-    <div style="margin:0;padding:24px;background-color:#101110;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#e9f0e4;">
-      <div style="max-width:600px;margin:0 auto;background-color:#191c19;border:1px solid #30382b;border-radius:16px;overflow:hidden;">
-        <div style="padding:20px 24px;border-bottom:1px solid #30382b;background-color:#151815;">
-          <p style="margin:0;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#c6f36b;font-weight:700;">
+    <div style="margin:0;padding:24px;background-color:#0f0e0c;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#f4efe6;">
+      <div style="max-width:600px;margin:0 auto;background-color:#1a1815;border:1px solid #34302a;border-radius:16px;overflow:hidden;">
+        <div style="padding:20px 24px;border-bottom:1px solid #34302a;background-color:#151310;">
+          <p style="margin:0;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#ffb454;font-weight:700;">
             Portfolio Contact Inquiry
           </p>
-          <h2 style="margin:8px 0 0;font-size:20px;line-height:1.3;color:#e9f0e4;">
+          <h2 style="margin:8px 0 0;font-size:20px;line-height:1.3;color:#f4efe6;">
             ${safeSubject}
           </h2>
         </div>
         <div style="padding:24px;">
           <table style="width:100%;border-collapse:collapse;font-size:14px;">
             <tr>
-              <td style="padding:6px 0;color:#a0a89b;width:110px;">From</td>
-              <td style="padding:6px 0;color:#e9f0e4;font-weight:600;">${safeName}</td>
+              <td style="padding:6px 0;color:#a8a095;width:110px;">From</td>
+              <td style="padding:6px 0;color:#f4efe6;font-weight:600;">${safeName}</td>
             </tr>
             <tr>
-              <td style="padding:6px 0;color:#a0a89b;">Email</td>
-              <td style="padding:6px 0;"><a href="mailto:${safeEmail}" style="color:#c6f36b;text-decoration:none;">${safeEmail}</a></td>
+              <td style="padding:6px 0;color:#a8a095;">Email</td>
+              <td style="padding:6px 0;"><a href="mailto:${safeEmail}" style="color:#ffb454;text-decoration:none;">${safeEmail}</a></td>
             </tr>
             <tr>
-              <td style="padding:6px 0;color:#a0a89b;">Reference</td>
-              <td style="padding:6px 0;font-family:monospace;color:#e9f0e4;">${safeRef}</td>
+              <td style="padding:6px 0;color:#a8a095;">Reference</td>
+              <td style="padding:6px 0;font-family:monospace;color:#f4efe6;">${safeRef}</td>
             </tr>
             <tr>
-              <td style="padding:6px 0;color:#a0a89b;">Received</td>
-              <td style="padding:6px 0;color:#a0a89b;font-size:12px;">${safeTime}</td>
+              <td style="padding:6px 0;color:#a8a095;">Received</td>
+              <td style="padding:6px 0;color:#a8a095;font-size:12px;">${safeTime}</td>
             </tr>
           </table>
-          <div style="margin-top:20px;padding:16px;border:1px solid #30382b;border-radius:12px;background-color:#151815;font-size:14px;line-height:1.65;color:#e9f0e4;">
+          <div style="margin-top:20px;padding:16px;border:1px solid #34302a;border-radius:12px;background-color:#151310;font-size:14px;line-height:1.65;color:#f4efe6;">
             ${safeMessage}
           </div>
-          <p style="margin:18px 0 0;font-size:12px;color:#a0a89b;">
-            Tip: Click <strong style="color:#e9f0e4;">Reply</strong> directly to respond to ${safeName}.
+          <p style="margin:18px 0 0;font-size:12px;color:#a8a095;">
+            Tip: Click <strong style="color:#f4efe6;">Reply</strong> directly to respond to ${safeName}.
           </p>
         </div>
       </div>

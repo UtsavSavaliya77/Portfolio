@@ -9,10 +9,10 @@ import StarBorder from "@/components/reactbits/StarBorder";
 const THEMES = {
   dark: {
     "--pc-frame": "#191c19",
-    "--pc-frame-edge": "rgba(198, 243, 107, 0.2)",
+    "--pc-frame-edge": "rgba(255, 180, 84, 0.2)",
     "--pc-tile": "linear-gradient(180deg, #242921 0%, #151815 100%)",
-    "--pc-tile-edge": "rgba(198, 243, 107, 0.16)",
-    "--pc-ink": "#e9f0e4",
+    "--pc-tile-edge": "rgba(255, 180, 84, 0.16)",
+    "--pc-ink": "#f4efe6",
     "--pc-muted": "rgba(160, 168, 155, 0.9)",
     "--pc-hover": "brightness(1.12)",
     "--pc-press": "brightness(0.84)",
@@ -35,7 +35,7 @@ const FOILS = {
   dark: {
     "--pc-blend": "color-dodge",
     "--pc-holo-filter": "hue-rotate(0deg)",
-    "--pc-sheen": "rgba(198, 243, 107, 0.22)",
+    "--pc-sheen": "rgba(255, 180, 84, 0.22)",
   },
   light: {
     "--pc-blend": "multiply",
@@ -49,7 +49,7 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
 )}")`;
 
 const SPECTRUM =
-  "repeating-linear-gradient(0deg, #c6f36b 6%, #a9d94f 13%, #527a32 20%, #86efac 27%, #d4f889 34%, #c6f36b 40%)";
+  "repeating-linear-gradient(0deg, #ffb454 6%, #f59e0b 13%, #527a32 20%, #fcd34d 27%, #ffc57a 34%, #ffb454 40%)";
 const BARS =
   "repeating-linear-gradient(-45deg, #151815 0%, hsl(88, 22%, 42%) 3.8%, hsl(84, 58%, 64%) 4.5%, hsl(88, 22%, 42%) 5.2%, #151815 10%, #151815 12%)";
 const FALLOFF =
@@ -101,7 +101,7 @@ const HOLO_STYLE = {
 
 const GLOW_STYLE = {
   backgroundImage:
-    "linear-gradient(45deg, #c6f36b, #a9d94f, #6b9148, #d4f889, #86efac, #c6f36b), radial-gradient(circle at var(--pc-pointer-x) var(--pc-pointer-y), hsl(0, 0%, 70%) 0%, hsla(0, 0%, 30%, 0.2) 90%), var(--pc-grain)",
+    "linear-gradient(45deg, #ffb454, #f59e0b, #6b9148, #ffc57a, #fcd34d, #ffb454), radial-gradient(circle at var(--pc-pointer-x) var(--pc-pointer-y), hsl(0, 0%, 70%) 0%, hsla(0, 0%, 30%, 0.2) 90%), var(--pc-grain)",
   backgroundSize: "250% 250%, 100% 100%, 220px 220px",
   backgroundPosition: "var(--pc-pointer-x) var(--pc-pointer-y), center, 0 0",
   backgroundBlendMode: "color-dodge",

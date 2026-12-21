@@ -84,11 +84,11 @@ export default function CustomCursor() {
 
   if (!enabled || !isVisible) return null;
 
-  const badgeBg = "rgba(198, 243, 107, 0.94)";
-  const hoverBg = "rgba(198, 243, 107, 0.14)";
-  const idleBg = "rgba(198, 243, 107, 0)";
-  const activeBorder = "rgba(198, 243, 107, 0.85)";
-  const idleBorder = "rgba(233, 240, 228, 0.35)";
+  const badgeBg = "rgba(255, 180, 84, 0.94)";
+  const hoverBg = "rgba(255, 180, 84, 0.14)";
+  const idleBg = "rgba(255, 180, 84, 0)";
+  const activeBorder = "rgba(255, 180, 84, 0.85)";
+  const idleBorder = "rgba(244, 239, 230, 0.35)";
 
   return (
     <div

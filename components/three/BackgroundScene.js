@@ -6,7 +6,7 @@ import * as THREE from "three";
 
 const COUNT = 46;
 const SPACING = 1.5;
-const COLORS = ["#c6f36b", "#a9d94f", "#d4f889", "#4ade80"];
+const COLORS = ["#ffb454", "#f59e0b", "#ffc57a", "#4ade80"];
 
 // Deterministic pseudo-random so render stays pure.
 const rnd = (i, k) => {
@@ -76,9 +76,9 @@ function Tunnel() {
 export default function BackgroundScene() {
   return (
     <Canvas camera={{ position: [0, 0, 4], fov: 60 }} dpr={1} gl={{ alpha: true, antialias: false }}>
-      <fog attach="fog" args={["#101110", 6, 26]} />
+      <fog attach="fog" args={["#0f0e0c", 6, 26]} />
       <ambientLight intensity={0.6} />
-      <pointLight position={[0, 2, 2]} intensity={25} color="#a9d94f" />
+      <pointLight position={[0, 2, 2]} intensity={25} color="#f59e0b" />
       <Tunnel />
     </Canvas>
   );

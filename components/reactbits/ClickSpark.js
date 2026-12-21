@@ -8,7 +8,7 @@ import { useReducedMotion } from "framer-motion";
  * Emits radial neon lime spark lines on pointer click without blocking interaction.
  */
 export default function ClickSpark({
-  sparkColor = "#C6F36B",
+  sparkColor = "#ffb454",
   sparkSize = 10,
   sparkRadius = 22,
   sparkCount = 8,

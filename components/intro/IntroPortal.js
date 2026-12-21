@@ -27,10 +27,10 @@ export default function IntroPortal({
   const shouldReduceMotion = useReducedMotion();
   const uid = useId().replace(/:/g, "");
 
-  const ringStroke = "#c6f36b";
-  const ringSecondary = "#a9d94f";
-  const glowColor = "rgba(198, 243, 107, 0.26)";
-  const smokeColor = "rgba(169, 217, 79, 0.18)";
+  const ringStroke = "#ffb454";
+  const ringSecondary = "#f59e0b";
+  const glowColor = "rgba(255, 180, 84, 0.26)";
+  const smokeColor = "rgba(245, 158, 11, 0.18)";
 
   return (
     <div className="relative flex items-center justify-center">
@@ -176,7 +176,7 @@ export default function IntroPortal({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 50% 35%, rgba(198, 243, 107, 0.26) 0%, rgba(21, 24, 21, 0.94) 74%)",
+                "radial-gradient(circle at 50% 35%, rgba(255, 180, 84, 0.26) 0%, rgba(21, 24, 21, 0.94) 74%)",
             }}
           />
 
@@ -188,7 +188,7 @@ export default function IntroPortal({
               transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
               className="pointer-events-none absolute inset-2.5 rounded-full border"
               style={{
-                borderColor: "rgba(198, 243, 107, 0.35)",
+                borderColor: "rgba(255, 180, 84, 0.35)",
               }}
             />
           )}

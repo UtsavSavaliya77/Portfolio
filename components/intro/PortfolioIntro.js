@@ -144,7 +144,7 @@ export default function PortfolioIntro() {
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(circle at 28% 48%, rgba(198, 243, 107, 0.12), transparent 58%)",
+                  "radial-gradient(circle at 28% 48%, rgba(255, 180, 84, 0.12), transparent 58%)",
               }}
             />
             <Particles

@@ -107,7 +107,7 @@ export default function RootLayout({ children }) {
             <Preloader />
             <ScrollToTop />
             <CustomCursor />
-            <div id="site-shell" className="flex min-h-full w-full max-w-full flex-col overflow-x-clip pb-28">
+            <div id="site-shell" className="flex min-h-full w-full max-w-full flex-col overflow-x-clip">
               <main id="main-content" className="flex-1">
                 {children}
               </main>

@@ -9,8 +9,8 @@ import { useReducedMotion } from "framer-motion";
 export default function Particles({
   particleCount = 56,
   className = "",
-  accentColor = "#C6F36B",
-  baseColor = "#A9D94F",
+  accentColor = "#ffb454",
+  baseColor = "#f59e0b",
   connectDistance = 0,
   connectOpacity = 0.18,
 }) {

@@ -47,7 +47,7 @@ export default function SpotlightCard({
       style={{
         transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateZ(${opacity ? 8 : 0}px)`,
         transition: opacity ? "transform 0.12s ease-out" : "transform 0.5s cubic-bezier(0.22,1,0.36,1)",
-        boxShadow: opacity ? "0 24px 50px -24px rgba(198, 243, 107,0.35)" : "none",
+        boxShadow: opacity ? "0 24px 50px -24px rgba(255, 180, 84,0.35)" : "none",
         ...rest.style,
       }}
       className={`relative overflow-hidden rounded-2xl border border-border-subtle bg-surface transition-colors duration-300 ${className}`}

@@ -17,9 +17,9 @@ export default function BackgroundBeams({ className = "" }) {
   const uid = useId().replace(/:/g, "");
 
   const baseStroke = "rgba(160, 168, 155, 0.09)";
-  const stopStart = "#A9D94F";
-  const stopPeak = "#C6F36B";
-  const stopEnd = "#86EFAC";
+  const stopStart = "#f59e0b";
+  const stopPeak = "#ffb454";
+  const stopEnd = "#fcd34d";
 
   return (
     <div

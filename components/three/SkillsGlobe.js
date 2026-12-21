@@ -21,11 +21,11 @@ function pillTexture(name) {
   x.fillStyle = "rgba(16, 17, 16, 0.78)";
   x.fill();
   x.lineWidth = 3;
-  x.strokeStyle = "rgba(198, 243, 107, 0.4)";
+  x.strokeStyle = "rgba(255, 180, 84, 0.4)";
   x.stroke();
   x.textAlign = "center";
   x.textBaseline = "middle";
-  x.fillStyle = "#e9f0e4";
+  x.fillStyle = "#f4efe6";
   x.fillText(name, w / 2, h / 2 + 2);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -51,7 +51,7 @@ function Label({ name, pos }) {
     <group ref={holder} position={pos}>
       <mesh>
         <sphereGeometry args={[0.05, 12, 12]} />
-        <meshBasicMaterial color="#c6f36b" />
+        <meshBasicMaterial color="#ffb454" />
       </mesh>
       <Billboard>
         <mesh>
@@ -88,7 +88,7 @@ function Globe({ names }) {
     <group ref={group}>
       <mesh>
         <icosahedronGeometry args={[2.2, 2]} />
-        <meshBasicMaterial color="#c6f36b" wireframe transparent opacity={0.12} />
+        <meshBasicMaterial color="#ffb454" wireframe transparent opacity={0.12} />
       </mesh>
       {points.map((p) => (
         <Label key={p.name} name={p.name} pos={p.pos} />

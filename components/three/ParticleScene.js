@@ -196,7 +196,7 @@ function createSystem() {
       uTime: { value: 0 },
       uSize: { value: 2.6 },
       uPixel: { value: 1 },
-      uColA: { value: new THREE.Color("#c6f36b") },
+      uColA: { value: new THREE.Color("#ffb454") },
       uColB: { value: new THREE.Color("#4ade80") },
     },
   });

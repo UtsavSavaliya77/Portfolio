@@ -36,7 +36,7 @@ export default function IntroActions({ onEnter, disabled = false }) {
         textColor="var(--on-accent)"
         borderColor="var(--accent)"
         color="#ffffff"
-        trailColor="#e9f0e4"
+        trailColor="#f4efe6"
         className="group w-full px-7 py-3.5 text-sm font-bold tracking-wide transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-80 sm:w-auto"
       >
         <span className="relative z-10 inline-flex items-center gap-2.5">

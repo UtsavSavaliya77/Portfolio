@@ -33,7 +33,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border-subtle bg-bg-secondary">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-24 sm:px-8 sm:pt-16 sm:pb-24">
         <Reveal y={22} rootMargin="0px 0px 0px 0px">
           <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
@@ -50,13 +50,6 @@ export default function Footer() {
               applications across React, Next.js, Node.js, Django, and relational
               databases.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface px-3.5 py-1.5 text-xs text-text/90">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              <span>{siteConfig.availabilityText}</span>
-            </div>
           </div>
 
           {/* Navigation Column */}
